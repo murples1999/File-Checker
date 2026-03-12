@@ -1,0 +1,22 @@
+{
+  "name": "file-checker",
+  "version": "1.0.0",
+  "description": "Check Physical Size, Resolution, and Vector Status of PDF, JPG, and PNG files",
+  "main": "src/electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node src/cli/check-file.js",
+    "build": "electron-builder",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5",
+    "pdfjs-dist": "^4.9.155"
+  },
+  "devDependencies": {
+    "electron": "^33.4.0",
+    "electron-builder": "^26.0.12"
+  }
+}

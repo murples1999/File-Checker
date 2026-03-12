@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline';">
+  <title>File Checker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="titlebar"></div>
+  <div class="container">
+    <h1 class="app-title">File Checker</h1>
+    <p class="app-subtitle">PDF &bull; JPG &bull; PNG</p>
+
+    <!-- Drop Zone -->
+    <div id="drop-zone" class="drop-zone">
+      <div class="drop-zone-content">
+        <svg class="drop-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 4L24 32M24 32L16 24M24 32L32 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 36V40C8 41.1046 8.89543 42 10 42H38C39.1046 42 40 41.1046 40 40V36" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="drop-text">Drop a file here</p>
+        <p class="drop-hint">PDF, JPG, or PNG</p>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="loading" style="display: none;">
+      <div class="spinner"></div>
+      <p>Analyzing file...</p>
+    </div>
+
+    <!-- Results -->
+    <div id="results" class="results" style="display: none;">
+      <div class="result-header">
+        <span id="file-name" class="file-name"></span>
+        <span id="file-type" class="file-type-badge"></span>
+      </div>
+
+      <div class="result-card">
+        <div class="result-row">
+          <span class="result-label">Vector Status</span>
+          <span id="vector-status" class="badge"></span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Physical Size</span>
+          <span id="physical-size" class="result-value"></span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Resolution</span>
+          <span id="resolution" class="result-value"></span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">DPI</span>
+          <span id="dpi-value" class="result-value"></span>
+        </div>
+        <div id="page-dimensions-row" class="result-row" style="display: none;">
+          <span class="result-label">Page Dimensions</span>
+          <span id="page-dimensions" class="result-value"></span>
+        </div>
+      </div>
+
+      <button id="reset-btn" class="reset-btn">Check Another File</button>
+    </div>
+
+    <!-- Error -->
+    <div id="error" class="error-section" style="display: none;">
+      <p class="error-icon">!</p>
+      <p id="error-message" class="error-message"></p>
+      <button id="error-reset-btn" class="reset-btn">Try Again</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

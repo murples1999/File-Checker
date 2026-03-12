@@ -1,0 +1,32 @@
+appId: com.filechecker.app
+productName: "File Checker"
+
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - "src/**/*"
+  - "node_modules/**/*"
+
+mac:
+  category: public.app-category.utilities
+  target:
+    - dmg
+    - zip
+
+win:
+  target:
+    - nsis
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: true
+  include: build/installer.nsh
+
+extraResources:
+  - from: scripts/
+    to: scripts/
+    filter:
+      - "**/*"
