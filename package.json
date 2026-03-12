@@ -9,14 +9,16 @@
     "build": "electron-builder",
     "build:mac": "electron-builder --mac",
     "build:win": "electron-builder --win",
+    "build:icon": "node scripts/build-icon.js",
     "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
-    "sharp": "^0.33.5",
-    "pdfjs-dist": "^4.9.155"
+    "pdfjs-dist": "^4.9.155",
+    "sharp": "^0.33.5"
   },
   "devDependencies": {
     "electron": "^33.4.0",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "png-to-ico": "^3.0.1"
   }
 }

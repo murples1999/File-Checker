@@ -21,9 +21,11 @@ function createMainWindow() {
 
 function createResultWindow(result) {
   const resultWin = new BrowserWindow({
-    width: 420,
-    height: 340,
-    resizable: false,
+    width: 520,
+    height: 500,
+    minWidth: 420,
+    minHeight: 400,
+    resizable: true,
     alwaysOnTop: true,
     titleBarStyle: 'hiddenInset',
     webPreferences: {
